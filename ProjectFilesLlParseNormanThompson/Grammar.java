@@ -34,7 +34,7 @@ public class Grammar {
         boolean firstProduction = true;
         while (input.hasNextLine()) {
             String line = input.nextLine().trim();
-            if (line.equals("")) {
+            if (line.isEmpty()) {
                 break;
             }
             String[] parts = line.split("-->");
@@ -289,10 +289,10 @@ public class Grammar {
                 }
             } else if (Character.isUpperCase(top)) {
                 ArrayList<String> productionsList = table.get(top).get(a);
-                if (productionsList == null || productionsList.size() == 0) {
+                if (productionsList == null || productionsList.isEmpty()) {
                     return false;
                 }
-                String rhs = productionsList.get(0);
+                String rhs = productionsList.getFirst();
                 if (!rhs.equals("λ")) {
                     for (int i = rhs.length() - 1; i >= 0; i--) {
                         stack.push(rhs.charAt(i));

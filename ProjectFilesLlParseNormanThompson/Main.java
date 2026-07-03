@@ -84,7 +84,7 @@ public class Main {
             scanner.close();
             //regular catch statement for bad initialization
         } catch (Exception e) {
-            System.out.println(e);
+            e.printStackTrace();
         }
     }
 }
